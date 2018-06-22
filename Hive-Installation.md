@@ -3,11 +3,26 @@
    * Install MySQL or any RDBMS (optional).
    * Install Hadoop.
 
+**MySQL Installation**
+* Install MySQL by using this command 
+  * sudo apt install mysql-server
+* Connect MySQL by using this command 
+  * mysql -u username -p password
+* Create user by using this command  
+  * create user 'username'@'hostname' identified by 'password';
+* Create Database called **hmstore** to store hive meta data by using this command 
+  * create database databasename(ex: hmstore);
+* Give all privileges of **hmstore** to the created user by using this command 
+  * grant all on hmstore.* to 'username'@'hostname';
+
+**Note**
+   _Download mysql driver jar and put it in hive lib._
+
 **Apache Hive Installation Process**
 * Download latest stable version of Hive from this link http://www.apache.org/dyn/closer.cgi/hive
 * Extract the downloaded tar file with this command **tar -xvf "downloaded tar file"**
-* Move extracted file to; your working directory (ex: BigData).
-* Set environment variable in .bashrc file to access hive globally
+* Move the extracted file to; your working directory (ex: BigData).
+* Set environment variable in the .bashrc file to access hive globally
    * export HIVE_HOME=/path to hive/
    * export PATH = $PATH:$HIVE_HOME/bin
 * Run **source .bashrc**.
